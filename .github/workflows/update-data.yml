@@ -1,0 +1,38 @@
+name: Atualizar dados do site
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Gerar dados (YouTube, GitHub e roadmap)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_data.py
+
+      - name: Commit condicional (somente se public/data/ mudou)
+        run: |
+          if [ -n "$(git status --porcelain public/data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/
+            git commit -m "chore(data): atualizar feed YouTube e projetos GitHub"
+            git push
+          else
+            echo "Nenhuma mudanca real em public/data/ — nenhum commit criado."
+          fi

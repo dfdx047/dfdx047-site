@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DFD — dfdx047.com | Ports, Emulação e Open Source para Android</title>
+  <meta name="description" content="Ecossistema DFD: engenharia de ports e recompilação para Android, emulação, benchmarks técnicos e desenvolvimento open-source.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070D'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='bold' fill='%2300F5D4' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Icones SVG monocromaticos (currentColor) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="icon-youtube" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M23 12s0-3.85-.46-5.57a2.83 2.83 0 0 0-2-2C18.88 3.95 12 3.95 12 3.95s-6.88 0-8.54.48a2.83 2.83 0 0 0-2 2C1 6.15 1 10 1 10s0 3.85.46 5.57a2.83 2.83 0 0 0 2 2c1.66.48 8.54.48 8.54.48s6.88 0 8.54-.48a2.83 2.83 0 0 0 2-2C23 15.85 23 12 23 12ZM9.75 15.5v-7l6 3.5-6 3.5Z"/>
+      </symbol>
+      <symbol id="icon-github" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.72-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.42.36.79 1.08.79 2.17v3.22c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+      </symbol>
+      <symbol id="icon-discord" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.36.8-4.89 1.52A20.6 20.6 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.67.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.4-1.34.74-2.05.98.37.73.81 1.43 1.3 2.1a19.9 19.9 0 0 0 6.07-3.03 20.6 20.6 0 0 0-3.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42c1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42c1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/>
+      </symbol>
+      <symbol id="icon-telegram" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M23.91 3.79 20.3 20.84c-.25 1.13-.98 1.41-1.96.88l-5.44-4.02-2.6 2.5c-.29.29-.53.53-1.06.53l.38-5.37 9.72-8.78c.42-.38-.09-.59-.66-.21L6.8 13.35l-5.2-1.63c-1.13-.35-1.16-1.13.47-1.68L22.67 2.2c.91-.32 1.71.22 1.24 1.59Z"/>
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm0 1 8 6 8-6"/>
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l11.06-6.86a1.03 1.03 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/>
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path fill="currentColor" d="m12 2 2.94 6.36 6.96.8-5.15 4.83 1.36 6.9L12 17.27l-6.11 3.62 1.36-6.9L2.1 9.16l6.96-.8L12 2Z"/>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9.5 9.5M19 13.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4.5"/>
+      </symbol>
+      <symbol id="icon-code" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 7-5 5 5 5m8-10 5 5-5 5M13.5 4l-3 16"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.5 5 5L19.5 7"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="aurora" aria-hidden="true">
+    <span class="orb orb-violet"></span>
+    <span class="orb orb-cyan"></span>
+    <span class="orb orb-magenta"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-capsule">
+      <a class="brand" href="#inicio" aria-label="DFD — inicio">
+        <span class="brand-mark">DFD</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#video">Vídeo</a>
+        <a href="#comunidade">Comunidade</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <a class="btn btn-primary btn-header" href="https://mediakit.dfdx047.com" target="_blank" rel="noopener noreferrer">
+        Media Kit
+        <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- HERO + ULTIMO VIDEO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="mono">dfdx047.com</span> — ecossistema open-source</p>
+        <h1 id="hero-title">Ports, emulação e benchmarks. Sem atalhos.</h1>
+        <p class="hero-lead">
+          Engenharia de ports e recompilação para Android, testes de emulação e
+          benchmarks técnicos documentados em vídeo e em código aberto. O que é
+          medido, é publicado. O que funciona, é mantido.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://youtube.com/@dfdx47" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#icon-youtube"></use></svg>
+            YouTube
+          </a>
+          <a class="btn btn-glass" href="https://mediakit.dfdx047.com" target="_blank" rel="noopener noreferrer">
+            Media Kit / Parcerias
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+          </a>
+        </div>
+        <p class="hero-meta mono">Android · Ports · Emulação · Benchmarks · Open Source</p>
+      </div>
+
+      <article class="featured glass-card" id="video" aria-labelledby="featured-title">
+        <div class="featured-media" id="featured-media">
+          <div class="featured-placeholder" role="status">
+            <p class="mono">Carregando último vídeo…</p>
+          </div>
+        </div>
+        <div class="featured-body">
+          <p class="featured-kicker mono">Último vídeo longo</p>
+          <h2 id="featured-title">Carregando…</h2>
+          <p class="featured-date mono" id="featured-date"></p>
+          <div class="featured-actions">
+            <button class="btn btn-play" id="featured-play" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
+              Assistir agora
+            </button>
+            <a class="link-quiet" id="featured-watch-link" href="https://youtube.com/@dfdx47" target="_blank" rel="noopener noreferrer" hidden>
+              Assistir no YouTube
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-external"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- COMUNIDADE -->
+    <section class="section" id="comunidade" aria-labelledby="community-title">
+      <div class="section-head">
+        <p class="eyebrow mono">01 / Comunidade</p>
+        <h2 id="community-title">Comunidade &amp; Ecossistema</h2>
+        <p class="section-lead">Onde os testes viram discussão técnica — e a discussão vira a próxima otimização.</p>
+      </div>
+
+      <div class="bento">
+        <article class="glass-card bento-discord">
+          <div class="card-top">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-discord"></use></svg></span>
+            <h3>Discord — DFD's café</h3>
+          </div>
+          <p>Servidor central da comunidade. Port, emulação, hardware e bastidores de cada release.</p>
+          <p class="presence">
+            <span class="presence-dot" aria-hidden="true"></span>
+            <span id="discord-status">Comunidade ativa 24/7</span>
+          </p>
+          <a class="btn btn-primary" id="discord-join" href="https://discord.com/invite/4J9kDxhK" target="_blank" rel="noopener noreferrer">
+            Entrar no Discord
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+          </a>
+        </article>
+
+        <article class="glass-card bento-small">
+          <div class="card-top">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg></span>
+            <h3>Grupo do Telegram</h3>
+          </div>
+          <p>Discussões rápidas de ports, testes e emulação com a comunidade.</p>
+          <a class="btn btn-glass" href="https://t.me/botecododfd" target="_blank" rel="noopener noreferrer">
+            Abrir grupo
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+          </a>
+        </article>
+
+        <article class="glass-card bento-small">
+          <div class="card-top">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg></span>
+            <h3>Canal de Ofertas</h3>
+          </div>
+          <p>Curadoria de hardware, consoles portáteis e periféricos — só o que passa no filtro.</p>
+          <a class="btn btn-glass" href="https://t.me/dfdofertas" target="_blank" rel="noopener noreferrer">
+            Ver ofertas
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+          </a>
+        </article>
+
+        <article class="glass-card bento-small">
+          <div class="card-top">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></span>
+            <h3>GitHub Oficial</h3>
+          </div>
+          <p>Repositórios open-source, releases e histórico completo de versões.</p>
+          <a class="btn btn-glass" href="https://github.com/dfdx047" target="_blank" rel="noopener noreferrer">
+            Ver repositórios
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+          </a>
+        </article>
+
+        <article class="glass-card bento-partner">
+          <div class="card-top">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></span>
+            <h3>Parcerias &amp; Media Kit</h3>
+          </div>
+          <p>Dados de audiência, formatos e contato comercial para marcas e distribuidores.</p>
+          <p class="email-line mono">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-mail"></use></svg>
+            <a href="mailto:contato@dfdx047.com">contato@dfdx047.com</a>
+          </p>
+          <div class="partner-actions">
+            <a class="btn btn-primary" href="https://mediakit.dfdx047.com" target="_blank" rel="noopener noreferrer">
+              Media Kit
+              <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+            </a>
+            <button class="btn btn-glass" id="copy-email" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+              <span id="copy-email-label">Copiar e-mail</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="section" id="projetos" aria-labelledby="projects-title">
+      <div class="section-head">
+        <p class="eyebrow mono">02 / GitHub</p>
+        <h2 id="projects-title">Projetos &amp; Releases</h2>
+        <p class="section-lead">Repositórios públicos atualizados automaticamente a partir do GitHub. Novos lançamentos aparecem aqui sem edição manual.</p>
+      </div>
+      <div class="projects-grid" id="projects-grid" aria-live="polite">
+        <p class="loading-note mono">Carregando projetos…</p>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-head">
+        <p class="eyebrow mono">03 / Roadmap</p>
+        <h2 id="roadmap-title">Próximos Projetos</h2>
+        <p class="section-lead">Direção técnica pública. Status atualizados em <span class="mono">config/projects.json</span>.</p>
+      </div>
+      <div class="roadmap-grid" id="roadmap-grid" aria-live="polite">
+        <p class="loading-note mono">Carregando roadmap…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">DFD <span class="mono">— dfdx047.com</span></p>
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="https://mediakit.dfdx047.com" target="_blank" rel="noopener noreferrer">Media Kit</a>
+        <a href="mailto:contato@dfdx047.com">contato@dfdx047.com</a>
+        <a href="https://youtube.com/@dfdx47" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://github.com/dfdx047" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <p class="footer-copy mono">© DFD — dfdx047.com</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

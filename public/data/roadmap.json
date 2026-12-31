@@ -1,0 +1,32 @@
+[
+  {
+    "description": "Port em desenvolvimento com foco em frame pacing estável, redução de microtravamentos e melhor aproveitamento do GPU em dispositivos intermediários. Testes de benchmark em andamento em diferentes perfis de hardware.",
+    "status": "Em Desenvolvimento",
+    "tags": [
+      "Android",
+      "Port",
+      "Frame Pacing"
+    ],
+    "title": "Novo port Android com otimização de frame pacing"
+  },
+  {
+    "description": "Pesquisa e prototipagem de técnicas de geração de frames aplicadas a pipelines de emulação, avaliando impacto real em latência, estabilidade e qualidade de imagem antes de qualquer decisão de publicação.",
+    "status": "Em Pesquisa",
+    "tags": [
+      "Emulação",
+      "Frame Generation",
+      "Benchmark"
+    ],
+    "title": "Experimentos de frame generation para emulação"
+  },
+  {
+    "description": "Utilitário leve para coleta e comparação de métricas de performance em ports e emulação, com relatórios reproduzíveis para ajudar a comunidade a validar otimizações de forma técnica e transparente.",
+    "status": "Alpha",
+    "tags": [
+      "Open Source",
+      "Diagnóstico",
+      "Performance"
+    ],
+    "title": "Ferramenta open-source de diagnóstico de performance"
+  }
+]
