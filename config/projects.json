@@ -15,24 +15,81 @@
     "Dragon-Burst"
   ],
   "max_repos": 8,
+  "custom_icons": {
+    "Tessella": "assets/icons/tessella.svg",
+    "HiddenLeaf": "assets/icons/hiddenleaf.svg"
+  },
+  "icon_repo_paths": {
+    "Tessella": null,
+    "Xenolith": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+    "HiddenLeaf": null
+  },
   "upcoming": [
     {
-      "title": "Novo port Android com otimização de frame pacing",
-      "description": "Port em desenvolvimento com foco em frame pacing estável, redução de microtravamentos e melhor aproveitamento do GPU em dispositivos intermediários. Testes de benchmark em andamento em diferentes perfis de hardware.",
-      "status": "Em Desenvolvimento",
-      "tags": ["Android", "Port", "Frame Pacing"]
+      "title": {
+        "pt": "Novo port Android com otimização de frame pacing",
+        "en": "New Android port with frame pacing optimization",
+        "es": "Nuevo port Android con optimización de frame pacing"
+      },
+      "description": {
+        "pt": "Port em desenvolvimento com foco em frame pacing estável, redução de microtravamentos e melhor aproveitamento do GPU em dispositivos intermediários. Testes de benchmark em andamento em diferentes perfis de hardware.",
+        "en": "Port in development focused on stable frame pacing, reduced micro-stuttering and better GPU utilization on mid-range devices. Benchmark testing is under way across different hardware profiles.",
+        "es": "Port en desarrollo con foco en frame pacing estable, reducción de microtravamientos y mejor aprovechamiento de la GPU en dispositivos de gama media. Pruebas de benchmark en curso en distintos perfiles de hardware."
+      },
+      "status": {
+        "pt": "Em Desenvolvimento",
+        "en": "In Development",
+        "es": "En Desarrollo"
+      },
+      "tags": [
+        "Android",
+        "Port",
+        "Frame Pacing"
+      ]
     },
     {
-      "title": "Experimentos de frame generation para emulação",
-      "description": "Pesquisa e prototipagem de técnicas de geração de frames aplicadas a pipelines de emulação, avaliando impacto real em latência, estabilidade e qualidade de imagem antes de qualquer decisão de publicação.",
-      "status": "Em Pesquisa",
-      "tags": ["Emulação", "Frame Generation", "Benchmark"]
+      "title": {
+        "pt": "Experimentos de frame generation para emulação",
+        "en": "Frame generation experiments for emulation",
+        "es": "Experimentos de frame generation para emulación"
+      },
+      "description": {
+        "pt": "Pesquisa e prototipagem de técnicas de geração de frames aplicadas a pipelines de emulação, avaliando impacto real em latência, estabilidade e qualidade de imagem antes de qualquer decisão de publicação.",
+        "en": "Research and prototyping of frame generation techniques applied to emulation pipelines, evaluating real impact on latency, stability and image quality before any publication decision.",
+        "es": "Investigación y prototipado de técnicas de generación de frames aplicadas a pipelines de emulación, evaluando el impacto real en latencia, estabilidad y calidad de imagen antes de cualquier decisión de publicación."
+      },
+      "status": {
+        "pt": "Em Pesquisa",
+        "en": "Research",
+        "es": "Investigación"
+      },
+      "tags": [
+        "Emulação",
+        "Frame Generation",
+        "Benchmark"
+      ]
     },
     {
-      "title": "Ferramenta open-source de diagnóstico de performance",
-      "description": "Utilitário leve para coleta e comparação de métricas de performance em ports e emulação, com relatórios reproduzíveis para ajudar a comunidade a validar otimizações de forma técnica e transparente.",
-      "status": "Alpha",
-      "tags": ["Open Source", "Diagnóstico", "Performance"]
+      "title": {
+        "pt": "Ferramenta open-source de diagnóstico de performance",
+        "en": "Open-source performance diagnostics tool",
+        "es": "Herramienta open-source de diagnóstico de rendimiento"
+      },
+      "description": {
+        "pt": "Utilitário leve para coleta e comparação de métricas de performance em ports e emulação, com relatórios reproduzíveis para ajudar a comunidade a validar otimizações de forma técnica e transparente.",
+        "en": "Lightweight utility for collecting and comparing performance metrics in ports and emulation, with reproducible reports to help the community validate optimizations in a technical and transparent way.",
+        "es": "Utilidad ligera para recopilar y comparar métricas de rendimiento en ports y emulación, con informes reproducibles para que la comunidad valide optimizaciones de forma técnica y transparente."
+      },
+      "status": {
+        "pt": "Alpha",
+        "en": "Alpha",
+        "es": "Alpha"
+      },
+      "tags": [
+        "Open Source",
+        "Diagnóstico",
+        "Performance"
+      ]
     }
   ]
 }

@@ -1,32 +1,68 @@
 [
   {
-    "description": "Port em desenvolvimento com foco em frame pacing estável, redução de microtravamentos e melhor aproveitamento do GPU em dispositivos intermediários. Testes de benchmark em andamento em diferentes perfis de hardware.",
-    "status": "Em Desenvolvimento",
+    "description": {
+      "en": "Port in development focused on stable frame pacing, reduced micro-stuttering and better GPU utilization on mid-range devices. Benchmark testing is under way across different hardware profiles.",
+      "es": "Port en desarrollo con foco en frame pacing estable, reducción de microtravamientos y mejor aprovechamiento de la GPU en dispositivos de gama media. Pruebas de benchmark en curso en distintos perfiles de hardware.",
+      "pt": "Port em desenvolvimento com foco em frame pacing estável, redução de microtravamentos e melhor aproveitamento do GPU em dispositivos intermediários. Testes de benchmark em andamento em diferentes perfis de hardware."
+    },
+    "status": {
+      "en": "In Development",
+      "es": "En Desarrollo",
+      "pt": "Em Desenvolvimento"
+    },
     "tags": [
       "Android",
       "Port",
       "Frame Pacing"
     ],
-    "title": "Novo port Android com otimização de frame pacing"
+    "title": {
+      "en": "New Android port with frame pacing optimization",
+      "es": "Nuevo port Android con optimización de frame pacing",
+      "pt": "Novo port Android com otimização de frame pacing"
+    }
   },
   {
-    "description": "Pesquisa e prototipagem de técnicas de geração de frames aplicadas a pipelines de emulação, avaliando impacto real em latência, estabilidade e qualidade de imagem antes de qualquer decisão de publicação.",
-    "status": "Em Pesquisa",
+    "description": {
+      "en": "Research and prototyping of frame generation techniques applied to emulation pipelines, evaluating real impact on latency, stability and image quality before any publication decision.",
+      "es": "Investigación y prototipado de técnicas de generación de frames aplicadas a pipelines de emulación, evaluando el impacto real en latencia, estabilidad y calidad de imagen antes de cualquier decisión de publicación.",
+      "pt": "Pesquisa e prototipagem de técnicas de geração de frames aplicadas a pipelines de emulação, avaliando impacto real em latência, estabilidade e qualidade de imagem antes de qualquer decisão de publicação."
+    },
+    "status": {
+      "en": "Research",
+      "es": "Investigación",
+      "pt": "Em Pesquisa"
+    },
     "tags": [
       "Emulação",
       "Frame Generation",
       "Benchmark"
     ],
-    "title": "Experimentos de frame generation para emulação"
+    "title": {
+      "en": "Frame generation experiments for emulation",
+      "es": "Experimentos de frame generation para emulación",
+      "pt": "Experimentos de frame generation para emulação"
+    }
   },
   {
-    "description": "Utilitário leve para coleta e comparação de métricas de performance em ports e emulação, com relatórios reproduzíveis para ajudar a comunidade a validar otimizações de forma técnica e transparente.",
-    "status": "Alpha",
+    "description": {
+      "en": "Lightweight utility for collecting and comparing performance metrics in ports and emulation, with reproducible reports to help the community validate optimizations in a technical and transparent way.",
+      "es": "Utilidad ligera para recopilar y comparar métricas de rendimiento en ports y emulación, con informes reproducibles para que la comunidad valide optimizaciones de forma técnica y transparente.",
+      "pt": "Utilitário leve para coleta e comparação de métricas de performance em ports e emulação, com relatórios reproduzíveis para ajudar a comunidade a validar otimizações de forma técnica e transparente."
+    },
+    "status": {
+      "en": "Alpha",
+      "es": "Alpha",
+      "pt": "Alpha"
+    },
     "tags": [
       "Open Source",
       "Diagnóstico",
       "Performance"
     ],
-    "title": "Ferramenta open-source de diagnóstico de performance"
+    "title": {
+      "en": "Open-source performance diagnostics tool",
+      "es": "Herramienta open-source de diagnóstico de rendimiento",
+      "pt": "Ferramenta open-source de diagnóstico de performance"
+    }
   }
 ]

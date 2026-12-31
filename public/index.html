@@ -50,43 +50,72 @@
       <symbol id="icon-check" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.5 5 5L19.5 7"/>
       </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+      </symbol>
     </defs>
   </svg>
 
   <div class="aurora" aria-hidden="true">
-    <span class="orb orb-violet"></span>
-    <span class="orb orb-cyan"></span>
-    <span class="orb orb-magenta"></span>
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-magenta"></div>
   </div>
-  <div class="grain" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="header-capsule">
-      <a class="brand" href="#inicio" aria-label="DFD — inicio">
+      <a class="brand" href="#inicio" data-i18n-aria="nav.aria" aria-label="DFD — início">
+        <img class="brand-avatar" src="assets/brand/channel-avatar.jpg" alt="" width="32" height="32" loading="eager">
         <span class="brand-mark">DFD</span>
         <span class="brand-dot" aria-hidden="true"></span>
       </a>
-      <nav class="main-nav" aria-label="Navegação principal">
-        <a href="#video">Vídeo</a>
-        <a href="#comunidade">Comunidade</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#roadmap">Roadmap</a>
+      <nav class="main-nav" data-i18n-aria="nav.aria" aria-label="Navegação principal">
+        <a href="#video" data-i18n="nav.video">Vídeo</a>
+        <a href="#comunidade" data-i18n="nav.community">Comunidade</a>
+        <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+        <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
       </nav>
-      <a class="btn btn-primary btn-header" href="https://mediakit.dfdx047.com" target="_blank" rel="noopener noreferrer">
-        Media Kit
-        <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
-      </a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" data-i18n-aria="lang.aria" aria-label="Idioma / Language">
+          <button type="button" data-lang="pt" class="is-active" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="btn btn-primary btn-header" href="https://mediakit.dfdx047.com" target="_blank" rel="noopener noreferrer">
+          Media Kit
+          <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu de navegação">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#icon-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- Painel mobile: irmao do header (fora da capsula), sem backdrop-filter aninhado. -->
+  <nav id="mobile-menu" class="mobile-menu" data-i18n-aria="nav.aria" aria-label="Navegação principal" aria-hidden="true">
+    <a href="#video" data-i18n="nav.video">Vídeo</a>
+    <a href="#comunidade" data-i18n="nav.community">Comunidade</a>
+    <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+    <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+  </nav>
 
   <main id="inicio">
 
     <!-- HERO + ULTIMO VIDEO -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="mono">dfdx047.com</span> — ecossistema open-source</p>
-        <h1 id="hero-title">Ports, emulação e benchmarks. Sem atalhos.</h1>
-        <p class="hero-lead">
+      <div class="hero-avatar-bg" aria-hidden="true">
+        <img src="assets/brand/channel-avatar.jpg" alt="" loading="eager" fetchpriority="low">
+        <span class="hero-avatar-fade"></span>
+      </div>
+      <div class="hero-copy reveal-float">
+        <p class="eyebrow" data-i18n="hero.eyebrow"><span class="mono">dfdx047.com</span> — ecossistema open-source</p>
+        <h1 id="hero-title" data-i18n="hero.title">Ports, emulação e benchmarks. Sem atalhos.</h1>
+        <p class="hero-lead" data-i18n="hero.lead">
           Engenharia de ports e recompilação para Android, testes de emulação e
           benchmarks técnicos documentados em vídeo e em código aberto. O que é
           medido, é publicado. O que funciona, é mantido.
@@ -97,30 +126,30 @@
             YouTube
           </a>
           <a class="btn btn-glass" href="https://mediakit.dfdx047.com" target="_blank" rel="noopener noreferrer">
-            Media Kit / Parcerias
+            <span data-i18n="hero.mediaKit">Media Kit / Parcerias</span>
             <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
           </a>
         </div>
-        <p class="hero-meta mono">Android · Ports · Emulação · Benchmarks · Open Source</p>
+        <p class="hero-meta mono" data-i18n="hero.meta">Android · Ports · Emulação · Benchmarks · Open Source</p>
       </div>
 
-      <article class="featured glass-card" id="video" aria-labelledby="featured-title">
+      <article class="featured glass-card reveal-float" id="video" aria-labelledby="featured-title">
         <div class="featured-media" id="featured-media">
           <div class="featured-placeholder" role="status">
-            <p class="mono">Carregando último vídeo…</p>
+            <p class="mono" data-i18n="featured.loading">Carregando último vídeo…</p>
           </div>
         </div>
         <div class="featured-body">
-          <p class="featured-kicker mono">Último vídeo longo</p>
-          <h2 id="featured-title">Carregando…</h2>
+          <p class="featured-kicker mono" data-i18n="featured.kicker">Último vídeo longo</p>
+          <h2 id="featured-title" data-i18n="featured.fallbackTitle">Carregando…</h2>
           <p class="featured-date mono" id="featured-date"></p>
           <div class="featured-actions">
             <button class="btn btn-play" id="featured-play" type="button" hidden>
               <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
-              Assistir agora
+              <span data-i18n="featured.play">Assistir agora</span>
             </button>
             <a class="link-quiet" id="featured-watch-link" href="https://youtube.com/@dfdx47" target="_blank" rel="noopener noreferrer" hidden>
-              Assistir no YouTube
+              <span data-i18n="featured.watch">Assistir no YouTube</span>
               <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-external"></use></svg>
             </a>
           </div>
@@ -130,71 +159,71 @@
 
     <!-- COMUNIDADE -->
     <section class="section" id="comunidade" aria-labelledby="community-title">
-      <div class="section-head">
-        <p class="eyebrow mono">01 / Comunidade</p>
-        <h2 id="community-title">Comunidade &amp; Ecossistema</h2>
-        <p class="section-lead">Onde os testes viram discussão técnica — e a discussão vira a próxima otimização.</p>
+      <div class="section-head reveal-float">
+        <p class="eyebrow mono" data-i18n="community.eyebrow">01 / Comunidade</p>
+        <h2 id="community-title" data-i18n="community.title">Comunidade &amp; Ecossistema</h2>
+        <p class="section-lead" data-i18n="community.lead">Onde os testes viram discussão técnica — e a discussão vira a próxima otimização.</p>
       </div>
 
       <div class="bento">
-        <article class="glass-card bento-discord">
+        <article class="glass-card reveal-float bento-discord">
           <div class="card-top">
             <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-discord"></use></svg></span>
-            <h3>Discord — DFD's café</h3>
+            <h3 data-i18n="discord.title">Discord — DFD's café</h3>
           </div>
-          <p>Servidor central da comunidade. Port, emulação, hardware e bastidores de cada release.</p>
+          <p data-i18n="discord.desc">Servidor central da comunidade. Port, emulação, hardware e bastidores de cada release.</p>
           <p class="presence">
             <span class="presence-dot" aria-hidden="true"></span>
-            <span id="discord-status">Comunidade ativa 24/7</span>
+            <span id="discord-status" data-i18n="discord.active">Comunidade ativa 24/7</span>
           </p>
           <a class="btn btn-primary" id="discord-join" href="https://discord.com/invite/4J9kDxhK" target="_blank" rel="noopener noreferrer">
-            Entrar no Discord
+            <span data-i18n="discord.join">Entrar no Discord</span>
             <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
           </a>
         </article>
 
-        <article class="glass-card bento-small">
+        <article class="glass-card reveal-float bento-small">
           <div class="card-top">
             <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg></span>
-            <h3>Grupo do Telegram</h3>
+            <h3 data-i18n="telegram.title">Grupo do Telegram</h3>
           </div>
-          <p>Discussões rápidas de ports, testes e emulação com a comunidade.</p>
+          <p data-i18n="telegram.desc">Discussões rápidas de ports, testes e emulação com a comunidade.</p>
           <a class="btn btn-glass" href="https://t.me/botecododfd" target="_blank" rel="noopener noreferrer">
-            Abrir grupo
+            <span data-i18n="telegram.open">Abrir grupo</span>
             <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
           </a>
         </article>
 
-        <article class="glass-card bento-small">
+        <article class="glass-card reveal-float bento-small">
           <div class="card-top">
             <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg></span>
-            <h3>Canal de Ofertas</h3>
+            <h3 data-i18n="offers.title">Canal de Ofertas</h3>
           </div>
-          <p>Curadoria de hardware, consoles portáteis e periféricos — só o que passa no filtro.</p>
+          <p data-i18n="offers.desc">Curadoria de hardware, consoles portáteis e periféricos — só o que passa no filtro.</p>
           <a class="btn btn-glass" href="https://t.me/dfdofertas" target="_blank" rel="noopener noreferrer">
-            Ver ofertas
+            <span data-i18n="offers.view">Ver ofertas</span>
             <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
           </a>
         </article>
 
-        <article class="glass-card bento-small">
+        <article class="glass-card reveal-float bento-small">
           <div class="card-top">
             <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg></span>
-            <h3>GitHub Oficial</h3>
+            <h3 data-i18n="github.title">GitHub Oficial</h3>
           </div>
-          <p>Repositórios open-source, releases e histórico completo de versões.</p>
+          <p data-i18n="github.desc">Repositórios open-source, releases e histórico completo de versões.</p>
           <a class="btn btn-glass" href="https://github.com/dfdx047" target="_blank" rel="noopener noreferrer">
-            Ver repositórios
+            <span data-i18n="github.view">Ver repositórios</span>
             <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
           </a>
         </article>
 
-        <article class="glass-card bento-partner">
+        <article class="glass-card reveal-float bento-partner">
           <div class="card-top">
             <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></span>
-            <h3>Parcerias &amp; Media Kit</h3>
+            <h3 data-i18n="partner.title">Parcerias &amp; Media Kit</h3>
           </div>
-          <p>Dados de audiência, formatos e contato comercial para marcas e distribuidores.</p>
+          <p data-i18n="partner.desc">Dados de audiência, formatos e contato comercial para marcas e distribuidores.</p>
           <p class="email-line mono">
             <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-mail"></use></svg>
             <a href="mailto:contato@dfdx047.com">contato@dfdx047.com</a>
@@ -206,7 +235,7 @@
             </a>
             <button class="btn btn-glass" id="copy-email" type="button">
               <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
-              <span id="copy-email-label">Copiar e-mail</span>
+              <span id="copy-email-label" data-i18n="copyEmail">Copiar e-mail</span>
             </button>
           </div>
         </article>
@@ -215,25 +244,25 @@
 
     <!-- PROJETOS -->
     <section class="section" id="projetos" aria-labelledby="projects-title">
-      <div class="section-head">
-        <p class="eyebrow mono">02 / GitHub</p>
-        <h2 id="projects-title">Projetos &amp; Releases</h2>
-        <p class="section-lead">Repositórios públicos atualizados automaticamente a partir do GitHub. Novos lançamentos aparecem aqui sem edição manual.</p>
+      <div class="section-head reveal-float">
+        <p class="eyebrow mono" data-i18n="projects.eyebrow">02 / GitHub</p>
+        <h2 id="projects-title" data-i18n="projects.title">Projetos &amp; Releases</h2>
+        <p class="section-lead" data-i18n="projects.lead">Repositórios públicos atualizados automaticamente a partir do GitHub. Novos lançamentos aparecem aqui sem edição manual.</p>
       </div>
       <div class="projects-grid" id="projects-grid" aria-live="polite">
-        <p class="loading-note mono">Carregando projetos…</p>
+        <p class="loading-note mono" data-i18n="projects.loading">Carregando projetos…</p>
       </div>
     </section>
 
     <!-- ROADMAP -->
     <section class="section" id="roadmap" aria-labelledby="roadmap-title">
-      <div class="section-head">
-        <p class="eyebrow mono">03 / Roadmap</p>
-        <h2 id="roadmap-title">Próximos Projetos</h2>
-        <p class="section-lead">Direção técnica pública. Status atualizados em <span class="mono">config/projects.json</span>.</p>
+      <div class="section-head reveal-float">
+        <p class="eyebrow mono" data-i18n="roadmap.eyebrow">03 / Roadmap</p>
+        <h2 id="roadmap-title" data-i18n="roadmap.title">Próximos Projetos</h2>
+        <p class="section-lead" data-i18n="roadmap.lead">Direção técnica pública. Status atualizados em config/projects.json.</p>
       </div>
       <div class="roadmap-grid" id="roadmap-grid" aria-live="polite">
-        <p class="loading-note mono">Carregando roadmap…</p>
+        <p class="loading-note mono" data-i18n="roadmap.loading">Carregando roadmap…</p>
       </div>
     </section>
 
@@ -242,7 +271,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p class="footer-brand">DFD <span class="mono">— dfdx047.com</span></p>
-      <nav class="footer-nav" aria-label="Links do rodapé">
+      <nav class="footer-nav" data-i18n-aria="footer.aria" aria-label="Links do rodapé">
         <a href="https://mediakit.dfdx047.com" target="_blank" rel="noopener noreferrer">Media Kit</a>
         <a href="mailto:contato@dfdx047.com">contato@dfdx047.com</a>
         <a href="https://youtube.com/@dfdx47" target="_blank" rel="noopener noreferrer">YouTube</a>
@@ -252,6 +281,7 @@
     </div>
   </footer>
 
+  <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

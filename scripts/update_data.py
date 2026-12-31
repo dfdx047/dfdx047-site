@@ -14,6 +14,7 @@ ou download novo.
 
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -22,6 +23,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_DIR = ROOT / "config"
 DATA_DIR = ROOT / "public" / "data"
+ICONS_DIR = ROOT / "public" / "assets" / "icons"
+
+ICON_EXTENSIONS = {".png", ".webp", ".svg", ".jpg", ".jpeg"}
+ICON_MIN_BYTES = 500
+ICON_MAX_BYTES = 2 * 1024 * 1024
 
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -148,6 +154,256 @@ def github_headers():
     return headers
 
 
+def repo_slug(name):
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return slug or "repo"
+
+
+# Termos que denunciam imagem de upstream, exemplo, teste ou screenshot.
+# Nunca devem virar icone de projeto no site.
+_ICON_BLACKLIST_STRONG = (
+    "xendroid", "battler", "upstream", "screenshot", "banner", "mockup",
+    "preview", "background",
+)
+_ICON_BLACKLIST_TOKENS = ("sample", "example", "test", "demo")
+
+
+def _is_blacklisted(path):
+    lower = path.lower()
+    if any(term in lower for term in _ICON_BLACKLIST_STRONG):
+        return True
+    tokens = set(re.split(r"[^a-z0-9]+", lower))
+    return bool(tokens & set(_ICON_BLACKLIST_TOKENS))
+
+
+def _icon_score(path, repo_name=""):
+    """Pontua um caminho de imagem da Git Trees. Retorna None se deve ser ignorado."""
+    parts = path.split("/")
+    lower_parts = [part.lower() for part in parts]
+    basename = lower_parts[-1]
+    stem = basename.rsplit(".", 1)[0] if "." in basename else basename
+    ext = Path(path).suffix.lower()
+    if ext not in ICON_EXTENSIONS:
+        return None
+    if "build" in lower_parts:
+        return None
+    if _is_blacklisted(path):
+        return None
+    if stem == "ic_launcher_background":
+        return None
+
+    is_root = len(parts) == 1
+    first_dir = lower_parts[0] if len(parts) > 1 else ""
+    allowed_dirs = {"assets", "docs", "images", ".github"}
+    # Modulo principal do app (app/src/main ou android/app/src/main), nao subprojeto.
+    in_main_module = any(
+        lower_parts[i] == "app" and lower_parts[i + 1] == "src" and lower_parts[i + 2] == "main"
+        for i in range(len(lower_parts) - 2)
+    )
+    repo_key = re.sub(r"[^a-z0-9]", "", (repo_name or "").lower())
+
+    # 1) Launcher oficial do modulo principal em alta densidade.
+    if in_main_module and len(parts) >= 2 and lower_parts[-2] == "mipmap-xxxhdpi" and stem in ("ic_launcher", "ic_launcher_round"):
+        return 120 if stem == "ic_launcher" else 119
+    if in_main_module and stem == "ic_launcher-playstore":
+        return 110
+    # 2) Nome explicito do proprio repositorio (ex.: tessella.png, xenolith.png).
+    if repo_key and repo_key in stem:
+        return 100
+    # 3) Icones de alta resolucao / Play Store / app completo.
+    playstore_markers = ("ic_launcher-playstore", "playstore-icon", "app_icon", "appicon")
+    if any(marker in basename for marker in playstore_markers):
+        return 95 if (is_root or first_dir in allowed_dirs) else 85
+    if basename in ("icon.png", "logo.png", "icon.webp", "logo.webp", "icon.svg", "logo.svg"):
+        return 95 if (is_root or first_dir in allowed_dirs) else 85
+    if stem in ("icon", "logo") and is_root:
+        return 95
+
+    # 4) Launcher Android em outras densidades.
+    if len(parts) >= 2 and stem in ("ic_launcher", "ic_launcher_round"):
+        density_scores = {
+            "mipmap-xxhdpi": 70,
+            "mipmap-xhdpi": 60,
+            "drawable-xxxhdpi": 65,
+            "drawable": 50,
+            "drawable-xxhdpi": 68,
+            "drawable-xhdpi": 58,
+        }
+        if lower_parts[-2] in density_scores:
+            return density_scores[lower_parts[-2]] + (5 if in_main_module else 0)
+
+    # 5) Fallback de marca e foreground (ultimo recurso).
+    if stem == "ic_launcher_foreground":
+        return 20 if in_main_module else 10
+    if first_dir in ("assets", "docs", "images", "res") and ("icon" in stem or "logo" in stem):
+        return 30
+    if "res" in lower_parts and ("icon" in stem or "logo" in stem):
+        return 25
+    return None
+
+
+def _image_dimensions(data):
+    """Le (largura, altura) do cabecalho PNG/JPEG/WebP. None se formato desconhecido."""
+    if len(data) < 12:
+        return None
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        import struct
+        return struct.unpack(">II", data[16:24])
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2):
+                import struct
+                h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                return (w, h)
+            if i + 4 > len(data):
+                break
+            seg = int.from_bytes(data[i + 2:i + 4], "big")
+            if seg < 2:
+                break
+            i += 2 + seg
+        return None
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
+        fmt = data[12:16]
+        if fmt == b"VP8X":
+            return (1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little"))
+        if fmt == b"VP8 ":
+            return (int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF)
+        if fmt == b"VP8L" and len(data) >= 25:
+            b = data[21:25]
+            return (1 + (((b[1] & 0x3F) << 8) | b[0]), 1 + (((b[3] & 0x0F) << 10) | (b[2] << 2) | ((b[1] & 0xC0) >> 6)))
+    return None
+
+
+def _icon_dimensions_ok(data, ext):
+    """Rejeita banners retangulares (>1.8:1) e imagens minusculas (<64px). SVG: aceita."""
+    if ext == ".svg":
+        return True
+    dims = _image_dimensions(data)
+    if dims is None:
+        return False
+    w, h = dims
+    if w < 64 or h < 64 or w == 0 or h == 0:
+        return False
+    return max(w, h) / min(w, h) <= 1.8
+
+
+def _icon_sort_key(candidate):
+    """Ordena candidatos: maior pontuacao, depois extensao preferida, depois caminho."""
+    path, score = candidate
+    ext_priority = {".png": 0, ".webp": 1, ".svg": 2, ".jpg": 3, ".jpeg": 4}
+    return (-score, ext_priority.get(Path(path).suffix.lower(), 5), path)
+
+
+def _download_icon(username, repo_name, branch, path):
+    """Baixa e valida tamanho + dimensoes reais. Retorna bytes ou None."""
+    url = f"https://raw.githubusercontent.com/{username}/{repo_name}/{branch}/{path}"
+    try:
+        data = http_get_bytes(url)
+    except Exception:
+        return None
+    if not (ICON_MIN_BYTES <= len(data) <= ICON_MAX_BYTES):
+        return None
+    if not _icon_dimensions_ok(data, Path(path).suffix.lower()):
+        return None
+    return data
+
+
+def _save_icon(slug, path, data):
+    ext = Path(path).suffix.lower().lstrip(".")
+    dest = ICONS_DIR / f"{slug}.{ext}"
+    ICONS_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        if dest.exists() and dest.read_bytes() == data:
+            pass  # Determinismo: nao sobrescreve se os bytes sao identicos.
+        else:
+            dest.write_bytes(data)
+    except OSError:
+        return None
+    return f"assets/icons/{slug}.{ext}"
+
+
+def resolve_repo_icon(username, repo, custom_icons, icon_repo_paths=None):
+    """Retorna (icon_value, source_path_or_None). icon_value e None se nao houver icone.
+
+    Precedencia: custom_icons > icon_repo_paths (string = caminho fixo, null = monograma
+    forcado) > descoberta automatica via Git Trees com blacklist e checagem de dimensoes.
+    """
+    name = repo.get("name", "")
+    if not name:
+        return None, None
+
+    custom = custom_icons.get(name)
+    if isinstance(custom, str) and custom.strip():
+        return custom.strip(), None
+
+    if icon_repo_paths and name in icon_repo_paths:
+        fixed = icon_repo_paths.get(name)
+        if fixed is None:
+            return None, None  # Monograma forcado: nenhum icone aceito neste repo.
+        if isinstance(fixed, str) and fixed.strip():
+            branch = repo.get("default_branch") or "main"
+            data = _download_icon(username, name, branch, fixed.strip())
+            if data is not None:
+                saved = _save_icon(repo_slug(name), fixed.strip(), data)
+                if saved:
+                    return saved, fixed.strip()
+            return None, None  # Caminho fixo invalido: nao cai para heuristica.
+
+    branch = repo.get("default_branch") or "main"
+    try:
+        tree = http_get_json(
+            f"https://api.github.com/repos/{username}/{name}/git/trees/{branch}?recursive=1",
+            headers=github_headers(),
+        )
+    except Exception:
+        return None, None
+    if not isinstance(tree, dict):
+        return None, None
+
+    candidates = []
+    for item in tree.get("tree") or []:
+        if not isinstance(item, dict) or item.get("type") != "blob":
+            continue
+        path = item.get("path") or ""
+        score = _icon_score(path, name)
+        if score is not None:
+            candidates.append((path, score))
+    candidates.sort(key=_icon_sort_key)
+    if candidates:
+        print(f"  Icone candidatos {name}: " + ", ".join(f"{p} ({s})" for p, s in candidates[:6]))
+
+    for path, _score in candidates:
+        data = _download_icon(username, name, branch, path)
+        if data is None:
+            continue
+        saved = _save_icon(repo_slug(name), path, data)
+        if saved:
+            return saved, path
+    return None, None
+
+
+def prune_orphan_icons(kept_filenames, custom_icons):
+    """Remove icones orfaos (nome exato do arquivo), preservando custom_icons locais."""
+    if not ICONS_DIR.is_dir():
+        return
+    protected = set(kept_filenames or set())
+    for value in (custom_icons or {}).values():
+        if isinstance(value, str) and value.strip() and not value.strip().startswith(("http://", "https://")):
+            protected.add(Path(value.strip()).name)
+    for file in ICONS_DIR.iterdir():
+        if not file.is_file() or file.name in protected:
+            continue
+        try:
+            file.unlink()
+        except OSError:
+            pass
+
+
 def fetch_github(username, projects_config):
     exclude = {name.lower() for name in projects_config.get("exclude_repos", [])}
     pinned = list(projects_config.get("pinned_repos", []))
@@ -189,9 +445,26 @@ def fetch_github(username, projects_config):
     selected.extend(remaining)
     selected = selected[:max_repos]
 
+    custom_icons = projects_config.get("custom_icons") or {}
+    if not isinstance(custom_icons, dict):
+        custom_icons = {}
+    icon_repo_paths = projects_config.get("icon_repo_paths") or {}
+    if not isinstance(icon_repo_paths, dict):
+        icon_repo_paths = {}
+
     output = []
+    kept_filenames = set()
     for repo in selected:
         name = repo.get("name", "")
+        icon, icon_source = resolve_repo_icon(username, repo, custom_icons, icon_repo_paths)
+        if icon_source:
+            print(f"  Icone: {name} <- {icon_source} -> {icon}")
+        elif icon:
+            print(f"  Icone customizado: {name} -> {icon}")
+        else:
+            print(f"  Icone: {name} (nenhum encontrado; fallback monograma)")
+        if icon and not icon.startswith(("http://", "https://")):
+            kept_filenames.add(Path(icon).name)
         releases = []
         try:
             releases_data = http_get_json(
@@ -226,8 +499,11 @@ def fetch_github(username, projects_config):
                 "latest_release_url": (latest or {}).get("html_url") or "",
                 "latest_release_date": (latest or {}).get("published_at") or "",
                 "total_downloads": total_downloads,
+                "icon": icon,
             }
         )
+    # Remove icones orfaos (ex.: extensao antiga apos troca de fonte).
+    prune_orphan_icons(kept_filenames, custom_icons)
     return output
 
 
