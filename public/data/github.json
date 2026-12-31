@@ -56,7 +56,7 @@
     "latest_release_url": "https://github.com/dfdx047/HiddenLeaf/releases/tag/v0.2.3",
     "name": "HiddenLeaf",
     "stars": 31,
-    "total_downloads": 57595,
+    "total_downloads": 57601,
     "updated_at": "2026-12-30T01:10:19Z"
   },
   {
@@ -65,10 +65,10 @@
     "html_url": "https://github.com/dfdx047/Fractal",
     "icon": "assets/icons/fractal.png",
     "language": "C++",
-    "latest_release_date": "",
-    "latest_release_name": "Fractal v0.4-beta",
-    "latest_release_tag": "v0.4-beta",
-    "latest_release_url": "https://github.com/dfdx047/Fractal/releases/tag/untagged-fe9d3ba7f5eec11e864f",
+    "latest_release_date": "2026-12-06T17:14:31Z",
+    "latest_release_name": "Fractal v0.3-beta",
+    "latest_release_tag": "v0.3-beta",
+    "latest_release_url": "https://github.com/dfdx047/Fractal/releases/tag/v0.3-beta",
     "name": "Fractal",
     "stars": 173,
     "total_downloads": 14209,
