@@ -22,10 +22,37 @@
     return (window.DFD_I18N && window.DFD_I18N.locale) ? window.DFD_I18N.locale() : "pt-BR";
   }
 
-  function esc(value) {
+  /* Anti-XSS: TODO dado dinamico (youtube.json, github.json, roadmap.json,
+     widget.json do Discord) passa por escapeHtml antes de entrar em HTML
+     montado por string; textuais puros usam textContent. */
+  function escapeHtml(value) {
     return String(value == null ? "" : value)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  var esc = escapeHtml;
+
+  /* Blindagem de URLs: somente https:// com prefixo de origem confiavel
+     pode ir para href/src. Qualquer outro esquema (javascript:, data:,
+     http:, caminho com .., etc.) e rejeitado e substituido por fallback. */
+  function isHttpsUrl(value) {
+    return typeof value === "string" && /^https:\/\/[^\s"'<>]+$/.test(value);
+  }
+  function safeUrl(value, prefixes) {
+    if (!isHttpsUrl(value)) return "";
+    for (var i = 0; i < prefixes.length; i++) {
+      if (value.indexOf(prefixes[i]) === 0) return value;
+    }
+    return "";
+  }
+  function safeLocalAsset(value) {
+    if (typeof value !== "string" || !value) return "";
+    if (value.indexOf("assets/icons/") !== 0) return "";
+    if (/[\s"'<>\\]/.test(value)) return "";
+    return value;
+  }
+  function isValidVideoId(value) {
+    return typeof value === "string" && /^[A-Za-z0-9_-]{6,}$/.test(value);
   }
 
   function fmtDate(iso) {
@@ -130,10 +157,10 @@
   /* ---------- Ultimo video (Facade) ---------- */
   function loadFeaturedEmbed(videoId) {
     var media = $("#featured-media");
-    if (!media || !videoId || media.dataset.embedded === "1") return;
+    if (!media || !isValidVideoId(videoId) || media.dataset.embedded === "1") return;
     media.dataset.embedded = "1";
     var iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0";
     iframe.title = "Player do YouTube — DFD";
     iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
     iframe.setAttribute("allowfullscreen", "");
@@ -157,13 +184,19 @@
     if (titleEl) titleEl.textContent = data.title || t("featured.fallbackTitle");
     if (dateEl) dateEl.textContent = fmtDate(data.published);
 
+    var maxres = safeUrl(data.thumbnail_maxres, ["https://i.ytimg.com/"]);
+    var hq = safeUrl(data.thumbnail_hq, ["https://i.ytimg.com/"]);
     var img = document.createElement("img");
-    img.src = data.thumbnail_maxres || data.thumbnail_hq || "";
+    img.src = maxres || hq || "";
     img.alt = data.title ? (t("featured.coverAlt") + data.title) : t("featured.fallbackTitle");
     img.loading = "eager";
-    img.onerror = function () {
-      if (data.thumbnail_hq && img.src !== data.thumbnail_hq) { img.src = data.thumbnail_hq; }
-    };
+    // Fallback via addEventListener (CSP script-src 'self' bloqueia onerror inline).
+    img.addEventListener("error", function onThumbError() {
+      if (hq && img.getAttribute("src") !== hq) {
+        img.removeEventListener("error", onThumbError);
+        img.src = hq;
+      }
+    });
 
     var button = document.createElement("button");
     button.type = "button";
@@ -181,7 +214,8 @@
     }
     if (watchLink) {
       watchLink.hidden = false;
-      if (data.url) watchLink.href = data.url;
+      var safeWatch = safeUrl(data.url, ["https://www.youtube.com/"]);
+      if (safeWatch) watchLink.href = safeWatch;
     }
   }
 
@@ -208,10 +242,9 @@
     } else if (statusEl) {
       statusEl.textContent = t("discord.active");
     }
-    if (join && typeof data.instant_invite === "string" && data.instant_invite) {
-      join.href = data.instant_invite;
-    } else if (join) {
-      join.href = DISCORD_FALLBACK_INVITE;
+    if (join) {
+      var invite = safeUrl(data.instant_invite, ["https://discord.com/invite/", "https://discord.gg/"]);
+      join.href = invite || DISCORD_FALLBACK_INVITE;
     }
   }
 
@@ -276,20 +309,36 @@
 
   function iconFrame(repo) {
     var mono = monogram(repo.name);
-    if (repo.icon) {
-      var isSvg = /\.svg($|\?)/i.test(repo.icon);
+    var iconPath = safeLocalAsset(repo.icon); // somente assets/icons/... local
+    if (iconPath) {
+      var isSvg = /\.svg$/i.test(iconPath);
       return '<div class="project-icon-frame">'
-        + '<img src="' + esc(repo.icon) + '" alt="" loading="lazy"'
+        + '<img src="' + esc(iconPath) + '" alt="" loading="lazy"'
         + (isSvg ? ' class="is-svg"' : "")
-        + ' onerror="this.style.display=\'none\'; var m=this.nextElementSibling; if(m){m.hidden=false;}">'
+        + ' data-icon-fallback>'
         + '<span class="project-icon-mono" hidden>' + esc(mono) + "</span>"
         + "</div>";
     }
     return '<div class="project-icon-frame is-mono"><span class="project-icon-mono">' + esc(mono) + "</span></div>";
   }
 
+  /* Fallback de icone via addEventListener (CSP script-src 'self' bloqueia
+     o atributo onerror inline): se a imagem falhar, mostra o monograma. */
+  function bindProjectIcons(scope) {
+    Array.prototype.forEach.call(scope.querySelectorAll("[data-icon-fallback]"), function (img) {
+      img.addEventListener("error", function () {
+        img.style.display = "none";
+        var mono = img.nextElementSibling;
+        if (mono && mono.classList.contains("project-icon-mono")) mono.hidden = false;
+      });
+    });
+  }
+
   function projectCard(repo) {
-    var hasRelease = !!(repo.latest_release_tag && repo.latest_release_url);
+    var releaseUrl = safeUrl(repo.latest_release_url, ["https://github.com/"]);
+    var hasRelease = !!(repo.latest_release_tag && releaseUrl);
+    var repoUrl = safeUrl(repo.html_url, ["https://github.com/"])
+      || "https://github.com/dfdx047/" + encodeURIComponent(String(repo.name || ""));
     var badge = hasRelease
       ? '<span class="badge badge-release">' + esc(repo.latest_release_tag) + "</span>"
       : '<span class="badge badge-dev">' + esc(t("projects.devBadge")) + "</span>";
@@ -302,9 +351,9 @@
     }
     if (repo.updated_at) meta += "<span class='mono'>" + esc(t("projects.updated", { date: fmtDateShort(repo.updated_at) })) + "</span>";
 
-    var actions = '<a class="btn btn-glass" href="' + esc(repo.html_url || "#") + '" target="_blank" rel="noopener noreferrer">' + esc(t("projects.viewGithub")) + " " + icon("external") + "</a>";
+    var actions = '<a class="btn btn-glass" href="' + esc(repoUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t("projects.viewGithub")) + " " + icon("external") + "</a>";
     if (hasRelease) {
-      actions += '<a class="btn btn-primary" href="' + esc(repo.latest_release_url) + '" target="_blank" rel="noopener noreferrer">' + esc(t("projects.lastRelease")) + " " + icon("external") + "</a>";
+      actions += '<a class="btn btn-primary" href="' + esc(releaseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t("projects.lastRelease")) + " " + icon("external") + "</a>";
     }
 
     return '<article class="glass-card project-card reveal-float">'
@@ -324,6 +373,7 @@
       return;
     }
     grid.innerHTML = repos.map(projectCard).join("");
+    bindProjectIcons(grid); // fallback de icone sem onerror inline (CSP)
     observeReveals(grid);
   }
 
