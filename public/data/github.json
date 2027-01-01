@@ -1,7 +1,7 @@
 [
   {
     "description": "ARMv7 (32-bit) Android game container and JIT/AOT recompiler for modern ARM64 Android 10-17 devices.",
-    "forks": 2,
+    "forks": 3,
     "html_url": "https://github.com/dfdx047/Tessella",
     "icon": "assets/icons/tessella.svg",
     "language": "C++",
@@ -11,7 +11,7 @@
     "latest_release_url": "https://github.com/dfdx047/Tessella/releases/tag/v0.1-beta",
     "name": "Tessella",
     "stars": 22,
-    "total_downloads": 1850,
+    "total_downloads": 1899,
     "updated_at": "2026-12-31T17:05:40Z"
   },
   {
@@ -26,7 +26,7 @@
     "latest_release_url": "https://github.com/dfdx047/DragonBlast/releases/tag/v1.0.2",
     "name": "DragonBlast",
     "stars": 15,
-    "total_downloads": 8379,
+    "total_downloads": 8414,
     "updated_at": "2026-12-28T10:26:31Z"
   },
   {
@@ -41,7 +41,7 @@
     "latest_release_url": "https://github.com/dfdx047/Zandatsu/releases/tag/v1.5",
     "name": "Zandatsu",
     "stars": 196,
-    "total_downloads": 53970,
+    "total_downloads": 54071,
     "updated_at": "2026-12-30T17:21:18Z"
   },
   {
@@ -56,7 +56,7 @@
     "latest_release_url": "https://github.com/dfdx047/HiddenLeaf/releases/tag/v0.2.3",
     "name": "HiddenLeaf",
     "stars": 31,
-    "total_downloads": 58620,
+    "total_downloads": 59133,
     "updated_at": "2026-12-30T01:10:19Z"
   },
   {
@@ -71,7 +71,7 @@
     "latest_release_url": "https://github.com/dfdx047/Fractal/releases/tag/v0.3-beta",
     "name": "Fractal",
     "stars": 173,
-    "total_downloads": 14583,
+    "total_downloads": 14707,
     "updated_at": "2026-12-31T09:12:03Z"
   },
   {
@@ -86,7 +86,7 @@
     "latest_release_url": "https://github.com/dfdx047/Xenolith/releases/tag/v0.2-beta",
     "name": "Xenolith",
     "stars": 54,
-    "total_downloads": 5723,
+    "total_downloads": 5746,
     "updated_at": "2027-01-01T01:52:19Z"
   },
   {
@@ -101,7 +101,7 @@
     "latest_release_url": "https://github.com/dfdx047/Dragon-Burst/releases/tag/v0.2.3",
     "name": "Dragon-Burst",
     "stars": 31,
-    "total_downloads": 28220,
+    "total_downloads": 28287,
     "updated_at": "2026-12-30T04:05:55Z"
   },
   {
@@ -115,8 +115,8 @@
     "latest_release_tag": "v0.6.3",
     "latest_release_url": "https://github.com/dfdx047/Bonfire/releases/tag/v0.6.3",
     "name": "Bonfire",
-    "stars": 57,
-    "total_downloads": 9076,
-    "updated_at": "2027-01-01T08:57:51Z"
+    "stars": 59,
+    "total_downloads": 9256,
+    "updated_at": "2027-01-01T18:12:04Z"
   }
 ]
