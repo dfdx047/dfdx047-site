@@ -10,9 +10,9 @@
     "latest_release_tag": "v0.1-beta",
     "latest_release_url": "https://github.com/dfdx047/Tessella/releases/tag/v0.1-beta",
     "name": "Tessella",
-    "stars": 22,
-    "total_downloads": 2002,
-    "updated_at": "2026-12-31T17:05:40Z"
+    "stars": 23,
+    "total_downloads": 2033,
+    "updated_at": "2027-01-02T13:21:54Z"
   },
   {
     "description": "Dragon Ball: Raging Blast 2 native Android port (static recompilation, ReXGlue). Bring your own disc.",
@@ -26,7 +26,7 @@
     "latest_release_url": "https://github.com/dfdx047/DragonBlast/releases/tag/v1.0.2",
     "name": "DragonBlast",
     "stars": 15,
-    "total_downloads": 8499,
+    "total_downloads": 8533,
     "updated_at": "2026-12-28T10:26:31Z"
   },
   {
@@ -41,7 +41,7 @@
     "latest_release_url": "https://github.com/dfdx047/Zandatsu/releases/tag/v1.5",
     "name": "Zandatsu",
     "stars": 196,
-    "total_downloads": 54282,
+    "total_downloads": 54406,
     "updated_at": "2026-12-30T17:21:18Z"
   },
   {
@@ -56,7 +56,7 @@
     "latest_release_url": "https://github.com/dfdx047/HiddenLeaf/releases/tag/v0.2.3",
     "name": "HiddenLeaf",
     "stars": 32,
-    "total_downloads": 59752,
+    "total_downloads": 60107,
     "updated_at": "2027-01-02T06:12:16Z"
   },
   {
@@ -71,7 +71,7 @@
     "latest_release_url": "https://github.com/dfdx047/Fractal/releases/tag/v0.3-beta",
     "name": "Fractal",
     "stars": 174,
-    "total_downloads": 14915,
+    "total_downloads": 14990,
     "updated_at": "2027-01-02T04:28:32Z"
   },
   {
@@ -86,7 +86,7 @@
     "latest_release_url": "https://github.com/dfdx047/Xenolith/releases/tag/v0.2-beta",
     "name": "Xenolith",
     "stars": 54,
-    "total_downloads": 5775,
+    "total_downloads": 5794,
     "updated_at": "2027-01-01T01:52:19Z"
   },
   {
@@ -101,22 +101,22 @@
     "latest_release_url": "https://github.com/dfdx047/Dragon-Burst/releases/tag/v0.2.3",
     "name": "Dragon-Burst",
     "stars": 31,
-    "total_downloads": 28391,
+    "total_downloads": 28439,
     "updated_at": "2026-12-30T04:05:55Z"
   },
   {
-    "description": "Bonfire: native Android ports of DS1 and DS2 SotFS (Xbox 360 static recompilation, ReXGlue, Vulkan). Bring your own disc. · Nativo no Android · Nativo en Android",
-    "forks": 2,
-    "html_url": "https://github.com/dfdx047/Bonfire",
-    "icon": null,
-    "language": "Kotlin",
-    "latest_release_date": "2027-01-01T10:33:02Z",
-    "latest_release_name": "Bonfire v0.6.3",
-    "latest_release_tag": "v0.6.3",
-    "latest_release_url": "https://github.com/dfdx047/Bonfire/releases/tag/v0.6.3",
-    "name": "Bonfire",
-    "stars": 59,
-    "total_downloads": 9496,
-    "updated_at": "2027-01-01T18:12:04Z"
+    "description": "End-to-end Xbox 360 to Android static recompilation toolkit, GPU optimizer, and unified 497-patch catalog (ReXGlue, Renut, Vulkan, ARM64).",
+    "forks": 0,
+    "html_url": "https://github.com/dfdx047/Optxbox",
+    "icon": "assets/icons/optxbox.png",
+    "language": "Python",
+    "latest_release_date": "2026-12-31T17:33:35Z",
+    "latest_release_name": "OptXbox v1.0.0 — Unified Toolkit & 497-Patch Catalog",
+    "latest_release_tag": "v1.0.0",
+    "latest_release_url": "https://github.com/dfdx047/Optxbox/releases/tag/v1.0.0",
+    "name": "Optxbox",
+    "stars": 1,
+    "total_downloads": 6,
+    "updated_at": "2027-01-02T15:28:00Z"
   }
 ]
