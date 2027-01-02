@@ -11,7 +11,7 @@
     "latest_release_url": "https://github.com/dfdx047/Tessella/releases/tag/v0.1-beta",
     "name": "Tessella",
     "stars": 22,
-    "total_downloads": 1947,
+    "total_downloads": 2002,
     "updated_at": "2026-12-31T17:05:40Z"
   },
   {
@@ -26,7 +26,7 @@
     "latest_release_url": "https://github.com/dfdx047/DragonBlast/releases/tag/v1.0.2",
     "name": "DragonBlast",
     "stars": 15,
-    "total_downloads": 8456,
+    "total_downloads": 8499,
     "updated_at": "2026-12-28T10:26:31Z"
   },
   {
@@ -41,7 +41,7 @@
     "latest_release_url": "https://github.com/dfdx047/Zandatsu/releases/tag/v1.5",
     "name": "Zandatsu",
     "stars": 196,
-    "total_downloads": 54145,
+    "total_downloads": 54282,
     "updated_at": "2026-12-30T17:21:18Z"
   },
   {
@@ -55,9 +55,9 @@
     "latest_release_tag": "v0.2.3",
     "latest_release_url": "https://github.com/dfdx047/HiddenLeaf/releases/tag/v0.2.3",
     "name": "HiddenLeaf",
-    "stars": 31,
-    "total_downloads": 59330,
-    "updated_at": "2026-12-30T01:10:19Z"
+    "stars": 32,
+    "total_downloads": 59752,
+    "updated_at": "2027-01-02T06:12:16Z"
   },
   {
     "description": "A Wii U Emulator designed for phones",
@@ -70,9 +70,9 @@
     "latest_release_tag": "v0.3-beta",
     "latest_release_url": "https://github.com/dfdx047/Fractal/releases/tag/v0.3-beta",
     "name": "Fractal",
-    "stars": 173,
-    "total_downloads": 14797,
-    "updated_at": "2026-12-31T09:12:03Z"
+    "stars": 174,
+    "total_downloads": 14915,
+    "updated_at": "2027-01-02T04:28:32Z"
   },
   {
     "description": "Xenolith — High-performance Xbox 360 emulator for Android (Adreno, Turnip, Mali & ARMv8.0)",
@@ -86,7 +86,7 @@
     "latest_release_url": "https://github.com/dfdx047/Xenolith/releases/tag/v0.2-beta",
     "name": "Xenolith",
     "stars": 54,
-    "total_downloads": 5763,
+    "total_downloads": 5775,
     "updated_at": "2027-01-01T01:52:19Z"
   },
   {
@@ -101,7 +101,7 @@
     "latest_release_url": "https://github.com/dfdx047/Dragon-Burst/releases/tag/v0.2.3",
     "name": "Dragon-Burst",
     "stars": 31,
-    "total_downloads": 28332,
+    "total_downloads": 28391,
     "updated_at": "2026-12-30T04:05:55Z"
   },
   {
@@ -116,7 +116,7 @@
     "latest_release_url": "https://github.com/dfdx047/Bonfire/releases/tag/v0.6.3",
     "name": "Bonfire",
     "stars": 59,
-    "total_downloads": 9360,
+    "total_downloads": 9496,
     "updated_at": "2027-01-01T18:12:04Z"
   }
 ]
